@@ -2,10 +2,45 @@
 * パス： `/search/car`
 * 機能：車経路探索を実行し、指定したバス停をめぐる経路を算出する
 * 用途：コミュニティバスの経路をシミュレーションする
+* 利用方法
+  * 下記の「入力」で説明するJsonをbodyに記載してPOSTリクエストする
 
 # 入力
+### 全体
+* `route-name`: str
+  * 路線名称（コミュニティバスの名称）
+  * 公共交通と組み合わせて探索する際に表示する予定
+* `start-time`: str
+  * 出発時刻
+  * 例："10:00"
+* `stops`: list[Stop]
+  * 停留所リスト
+  * リストに記載した順番に巡って最初の停留所に戻ってくる経路が出力される
+
+### Stop型
+* `name`: str
+  * 停留所名称
+* `coord`: Coord
+  * 緯度経度情報
+
+### Coord型
+* `lat`: float
+  * 緯度
+* `lon`: float
+  * 経度
 
 # 出力
+### 全体
+* `result.route` : Route
+
+### Route型
+* `distance`: int
+* `duration`: int
+* `sections`: list[Section]
+* `stops`: list[Stop]
+
+### Section型
+### Stop型
 
 # サンプル
 ### サンプル入力
