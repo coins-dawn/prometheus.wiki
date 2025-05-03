@@ -14,12 +14,12 @@
   * 出発時刻
   * 例："10:00"
 * `stops`: list[Stop]
-  * 停留所リスト
-  * リストに記載した順番に巡って最初の停留所に戻ってくる経路が出力される
+  * バス停リスト
+  * リストに記載した順番に巡って最初のバス停に戻ってくる経路が出力される
 
 ### Stop型
 * `name`: str
-  * 停留所名称
+  * バス停名称
 * `coord`: Coord
   * 緯度経度情報
 
@@ -35,12 +35,43 @@
 
 ### Route型
 * `distance`: int
+  * 経路長[m]
 * `duration`: int
+  * 1周するのにかかる時間[分]
 * `sections`: list[Section]
+  * バス停からバス停への移動の情報のリスト
+  * sections[i]にはstops[i]からstops[i+1]に移動する際の情報が入っている
+    * ただし、最後のsectionには、最後のバス停から最初のバス停への移動の情報が入る
 * `stops`: list[Stop]
+  * バス停の情報のリスト
+  * ここに出力された順にめぐる
+    * つまり、入力の `stops` と同じ順序で出力される
 
 ### Section型
+* `distance` : int
+  * 移動距離[m]
+* `duration` : int
+  * 所要時間[分]
+* `shape` : str
+  * 経路形状（緯度経度の列）
+  * GoogleMaps形式のポリラインにencodeしてあるので、適宜利用者側でdecodeして利用する
+* `stops`: Stop
+
 ### Stop型
+* `departure_times`: list[str] （**キーにアンダースコアが入っているのでそのうちハイフンになおす**）
+  * 対象のバス停にバスが来る時刻のリスト
+* `stay_time`: int （**キーにアンダースコアが入っているのでそのうちハイフンになおす**）
+  * 停車時間[分]
+  * 現状、一律で1分としている
+* `stop`: StopDetail
+  * 対象のバス停の詳細情報
+
+### StopDetail型
+* `coord`: Coord
+  * `lat`: 緯度
+  * `lon`: 経度
+* `name`: str
+  * バス停名称
 
 # サンプル
 ### サンプル入力
