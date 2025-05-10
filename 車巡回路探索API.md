@@ -30,7 +30,12 @@
 
 # 出力
 ### 全体
-* `result.route` : Route
+* `status`: str
+  * "OK" または "NG"
+  * "OK" の場合は `result.route` が、 "NG" の場合は `message` が返却値に付与される
+* `result.route` : Route]
+* `message` : str
+  * エラーメッセージ
 
 ### Route型
 * `distance`: int
