@@ -25,6 +25,7 @@
   * 直下に、さらに `original` と `with-combus` キーが格納される。いずれもvalueはPolygon型（GeoJson形式のdict）
     * `original` : 既存の公共交通＋徒歩の到達圏検索のポリゴン
     * `with-combus` : コミュニティバスを考慮することで、 `original` では到達できなかったが到達できるようになったエリアのポリゴン
+      * 10/5 現在は非対応で一律nullが返却される
   * Polygonはspot typeごとにマージされて返却される
   * 到達圏検索における徒歩の移動距離は最大で200[m]としている
     * 例えばmax-minuteを60分で指定されたとしても、60分歩かないと到達できないエリアはPolygonに含まれない
