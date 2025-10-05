@@ -41,3 +41,21 @@
   * spot typeを表す文字列
 * `name` : str
   * spotの名称
+
+# サンプル
+### 入力
+```
+
+{
+    "target-spots": [
+        "hospital",
+        "shopping",
+        "public-facility"
+    ],
+    "max-minute": 60
+}
+
+```
+
+### 出力
+[response.json](https://github.com/user-attachments/files/22705696/response.json)
