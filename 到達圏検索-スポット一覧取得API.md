@@ -15,7 +15,7 @@
 * `types` : list[str]
   * spot type一覧
 
-### Spotクラス
+### Spot型
 * `id` : str
   * 対象spotのid。バックエンドの内部的にはこの値でスポットを特定する
 * `lat` : float
