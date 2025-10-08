@@ -13,7 +13,7 @@
 * `combus-stops` : list[CombuStop]
   * バス停一覧
 
-### CombusStopクラス
+### CombusStop型
 * `id` : str
   * 対象のバス停のid
 * `name` : str
