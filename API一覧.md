@@ -1,7 +1,14 @@
-# Ping
+# ヘルスチェック
 * endpoint: `/`
-* 用途：ヘルスチェック用
 
-# コミュニティバスのバス停一覧取得
+# バス停一覧取得
 * endpoint: `/combus/stops`
 * 詳細：https://github.com/coins-dawn/prometheus/wiki/バス停一覧取得API
+
+# バス停列の一覧取得
+* endpoint: `/combus/stop-sequences`
+* 詳細：これから作成する
+
+# 到達圏探索実行
+* endpoint: `/area/search`
+* 詳細：https://github.com/coins-dawn/prometheus/wiki/到達圏検索API
