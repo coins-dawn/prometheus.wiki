@@ -11,8 +11,8 @@
 * `max-minute` : int
   * 到達圏検索を行う際の上限時間[分]
   * 0 <= max-minute <= 120 の範囲で指定する。この範囲外の場合はエラー
-* `combus` : list[str]
-  * コミュニティバスの経路を指定する
+* `combus-stops` : list[str]
+  * コミュニティバスのバス停列を指定する
 
 # 出力
 * spot typeごとに計算結果がdict型式で出力される
