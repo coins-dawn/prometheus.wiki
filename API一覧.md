@@ -12,3 +12,8 @@
 # 到達圏探索実行
 * endpoint: `/area/search`
 * 詳細：https://github.com/coins-dawn/prometheus/wiki/到達圏検索API
+
+# スポット一覧取得
+* endpoint: `/area/spots`
+* 詳細：https://github.com/coins-dawn/prometheus/wiki/到達圏検索-スポット一覧取得API
+
