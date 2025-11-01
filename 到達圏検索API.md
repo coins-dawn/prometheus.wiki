@@ -22,10 +22,15 @@
 * `spots` : list[Spot]
   * 対象のspot typeのスポット一覧
 * `reachable` : dict
-  * 直下に、さらに `original` と `with-combus` キーが格納される。いずれもvalueはPolygon型（GeoJson形式のdict）
-    * `original` : 既存の公共交通＋徒歩の到達圏検索のポリゴン
-    * `with-combus` : コミュニティバスを考慮することで、 `original` では到達できなかったが到達できるようになったエリアのポリゴン
-      * 10/5 現在は非対応で一律nullが返却される
+  * 直下に、さらに下記のキーが格納される。いずれもvalueはPolygon型（GeoJson形式のdict）
+    * `original` : Polygon
+      * 既存の公共交通＋徒歩の到達圏検索のポリゴン
+    * `with-combus` : Polygon
+      * コミュニティバスを考慮することで、 `original` では到達できなかったが到達できるようになったエリアのポリゴン
+    * `original-score` : int
+      * original Polygonでカバーされている人口。国勢調査の結果とポリゴンの重ね合わせによって計算している
+    * `with-combus-score` : int
+      * with comubus Polygonでカバーされている人口。国勢調査の結果とポリゴンの重ね合わせによって計算している
   * Polygonはspot typeごとにマージされて返却される
   * 到達圏検索における徒歩の移動距離は最大で200[m]としている
     * 例えばmax-minuteを60分で指定されたとしても、60分歩かないと到達できないエリアはPolygonに含まれない
