@@ -15,5 +15,5 @@
 
 # スポット一覧取得
 * endpoint: `/area/spots`
-* 詳細：https://github.com/coins-dawn/prometheus/wiki/到達圏検索-スポット一覧取得API
+* 詳細：https://github.com/coins-dawn/prometheus/wiki/スポット一覧取得API
 
