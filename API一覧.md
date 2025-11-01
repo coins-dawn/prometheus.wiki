@@ -7,7 +7,7 @@
 
 # バス停列一覧取得
 * endpoint: `/combus/stop-sequences`
-* 詳細：これから作成する
+* 詳細：https://github.com/coins-dawn/prometheus/wiki/バス停列一覧取得
 
 # 到達圏探索実行
 * endpoint: `/area/search`
