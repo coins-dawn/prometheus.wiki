@@ -51,14 +51,21 @@
 
 {
     "target-spots": [
-        "hospital",
-        "shopping",
-        "public-facility"
+        "hospital"
     ],
-    "max-minute": 60
+    "max-minute": 60,
+    "combus-stops": [
+      "comstop48",
+      "comstop35",
+      "comstop43",
+      "comstop38",
+      "comstop47"
+    ]
 }
 
 ```
 
 ### 出力
-[response.json](https://github.com/user-attachments/files/22705696/response.json)
+[response.json](https://github.com/user-attachments/files/23283276/response.json)
+
+
