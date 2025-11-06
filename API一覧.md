@@ -18,5 +18,5 @@
 * 詳細：https://github.com/coins-dawn/prometheus/wiki/スポット一覧取得API
 
 # 対象リージョン取得
-* endpoint: `/target-region`
+* endpoint: `/target/region`
 * 詳細：https://github.com/coins-dawn/prometheus/wiki/対象リージョン取得API
