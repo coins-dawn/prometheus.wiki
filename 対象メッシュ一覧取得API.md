@@ -1,7 +1,7 @@
 # 概要
 * パス `GET /target/mesh`
 * 対象リージョン中のメッシュの情報を取得する
-* 対象リージョン取得API（ `/target/region` ）と `population-mesh.json` があれば、このAPIを使わなくても問題ない
+* 対象リージョン取得API（ `/target/region` ）と `population-mesh.json` があれば、このAPIを使わなくても同等の情報は取得できる
   * が、利便性のために整備してみた
 
 # 入力
