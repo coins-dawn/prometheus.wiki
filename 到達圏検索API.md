@@ -32,7 +32,7 @@
     * `original-score-rate` : int
       * original-score の総人口に対する割合(%)
     * `with-combus-score-rate` : int
-      * with-combus-score` の総人口に対する割合(%)
+      * with-combus-score の総人口に対する割合(%)
   * Polygonはspot typeごとにマージされて返却される
   * 到達圏検索における徒歩の移動距離は最大で1000[m]としている
     * 例えばmax-minuteを60分で指定されたとしても、1000m以上歩かないと到達できないエリアはPolygonに含まれない
