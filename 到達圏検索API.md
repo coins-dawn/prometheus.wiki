@@ -19,7 +19,7 @@
 * `spots` : list[Spot]
   * 対象のspot typeのスポット一覧
 * `reachable` : dict
-  * 直下に、さらに下記のキーが格納される。いずれもvalueはPolygon型（GeoJson形式のdict）
+  * 直下に、さらに下記のキーが格納される
     * `original` : Polygon
       * 既存の公共交通＋徒歩の到達圏検索のポリゴン
     * `with-combus` : Polygon
@@ -34,6 +34,13 @@
       * with-combus-score の総人口に対する割合(%)
   * Polygonはspot typeごとにマージされて返却される
   * 到達圏検索においては出発時刻は一律の時刻としている
+* `route-pairs`: list[dict]
+  * コミュニティバスの利用によって新たに到達可能となったいずれかの地点を目的地としたサンプル経路のリスト
+  * 次のキーを持つdictのリストとして返却される
+    * `original` : Route
+      * 既存の公共交通＋徒歩の経路。所要時間が、指定した上限を超える経路になっている
+    * `with-combus` : Route
+      * 既存の公共交通＋徒歩＋コミュニティバスの経路。所要時間が、指定した上限以下の経路になっている
 
 ### Spot型
 * `lat` : float
@@ -44,6 +51,43 @@
   * spot typeを表す文字列
 * `name` : str
   * spotの名称
+
+### Route型
+* `duration_m` : int
+  * 所要時間[分]
+* `from` : dict
+  * 出発地点を表すdict
+  * `name` と `coord` をキーにもつ。`name` は固定で `Origin`
+    * 出発地点は何らかのスポット（病院など）なので、その名前を `name` に詰めたほうがいいかも
+* `to` : dict
+  * 目的地点を表すdict
+  * `name` と `coord` をキーにもつ。`name` は固定で `Destination`
+    * 目的地点は住所とかを `name` に詰めたほうがいいかも
+* `geometry` : str
+  * 経路全体の形状。Google Polyline形式
+  * sectionsのgeometryをすべてマージするとこの値になる（ので、実質不要な情報かも）
+* `walk_distance_m` : int
+  * 経路全体の徒歩距離[m]
+* `sections` : list[SubSection]
+  * 経路を構成する区間のリスト
+
+### SubSection型
+* `mode` : str
+  * 移動手段。以下のいずれか
+    * `walk` : 徒歩
+    * `bus` : 通常のバス
+    * `combus` : コミュニティバス
+    * `tram` : 電車
+* `distance_m` : int
+  * 移動距離[m]
+* `duration_m` : int
+  * 所要時間[分]
+* `from` : dict
+  * 出発地点を表すdict
+* `to` : dict
+  * 目的地点を表すdict
+* `geometry` : str
+  * 当該の区間の形状
 
 # サンプル
 ### 入力
@@ -66,6 +110,6 @@
 ```
 
 ### 出力
-[response.json](https://github.com/user-attachments/files/23428460/response.json)
+[response.json](https://github.com/user-attachments/files/24130547/response.json)
 
 
