@@ -53,7 +53,7 @@
   * spotの名称
 
 ### Route型
-* `duration_m` : int
+* `duration-m` : int
   * 所要時間[分]
 * `from` : dict
   * 出発地点を表すdict
@@ -66,7 +66,7 @@
 * `geometry` : str
   * 経路全体の形状。Google Polyline形式
   * sectionsのgeometryをすべてマージするとこの値になる（ので、実質不要な情報かも）
-* `walk_distance_m` : int
+* `walk-distance-m` : int
   * 経路全体の徒歩距離[m]
 * `sections` : list[Section]
   * 経路を構成する区間のリスト
@@ -78,9 +78,9 @@
     * `bus` : 通常のバス
     * `combus` : コミュニティバス
     * `tram` : 電車
-* `distance_m` : int
+* `distance-m` : int
   * 移動距離[m]
-* `duration_m` : int
+* `duration-m` : int
   * 所要時間[分]
 * `from` : dict
   * 出発地点を表すdict
