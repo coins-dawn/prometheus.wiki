@@ -68,10 +68,10 @@
   * sectionsのgeometryをすべてマージするとこの値になる（ので、実質不要な情報かも）
 * `walk_distance_m` : int
   * 経路全体の徒歩距離[m]
-* `sections` : list[SubSection]
+* `sections` : list[Section]
   * 経路を構成する区間のリスト
 
-### SubSection型
+### Section型
 * `mode` : str
   * 移動手段。以下のいずれか
     * `walk` : 徒歩
