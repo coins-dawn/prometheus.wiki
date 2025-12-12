@@ -54,7 +54,13 @@
 
 ### Route型
 * `duration-m` : int
-  * 所要時間[分]
+  * 所要時間の合計[分]
+* `distance-m` : int
+  * 移動距離の合計[m]
+* `walk-distance-m` : int
+  * 経路全体の徒歩距離[m]
+* `geometry` : str
+  * 経路全体の形状。Google Polyline形式
 * `from` : dict
   * 出発地点を表すdict
   * `name` と `coord` をキーにもつ。`name` は固定で `Origin`
@@ -63,11 +69,6 @@
   * 目的地点を表すdict
   * `name` と `coord` をキーにもつ。`name` は固定で `Destination`
     * 目的地点は住所とかを `name` に詰めたほうがいいかも
-* `geometry` : str
-  * 経路全体の形状。Google Polyline形式
-  * sectionsのgeometryをすべてマージするとこの値になる（ので、実質不要な情報かも）
-* `walk-distance-m` : int
-  * 経路全体の徒歩距離[m]
 * `sections` : list[Section]
   * 経路を構成する区間のリスト
 
@@ -87,7 +88,7 @@
 * `to` : dict
   * 目的地点を表すdict
 * `geometry` : str
-  * 当該の区間の形状
+  * 当該の区間の形状。Google Polyline形式
 
 # サンプル
 ### 入力
