@@ -44,6 +44,16 @@
     * `with-combus` : Route
       * 既存の公共交通＋徒歩＋コミュニティバスの経路。所要時間が、指定した上限以下の経路になっている
 
+### combus
+* `section-list`: list
+  * コミュニティバスを構成する区間（隣接するバス停間の区間）のリスト
+* `stop-list`: list
+  * コミュニティバスを構成するバス停のリスト
+* NOTE
+  * コミュニティバスは必ず周回するので、section-listとstop-listの数は等しい
+  * section-list[i]の出発バス停はstop-list[i], 到着バス停はstop-list[i+1]
+    * ただし最後の区間の場合は到着バス停がstop-list[0]になるので注意
+
 ### Spot型
 * `lat` : float
   * 緯度。世界測地系 degree表記
