@@ -105,25 +105,20 @@
 # サンプル
 ### 入力
 ```
-
 {
-    "target-spots": [
-        "hospital"
-    ],
-    "max-minute": 60,
+  	"target-spot": "sho1",
+    "max-minute": 40,
+    "max-walk-distance": 1000,
     "combus-stops": [
-      "comstop48",
-      "comstop35",
-      "comstop43",
-      "comstop38",
-      "comstop47"
+                "comstop1",
+                "comstop97",
+                "comstop87",
+                "comstop39",
+                "comstop3",
+                "comstop60"
     ]
 }
-
 ```
 
 ### 出力
-[response.json](https://github.com/user-attachments/files/24131025/response.json)
-
-
-
+[response.json](https://github.com/user-attachments/files/24355078/response.json)
