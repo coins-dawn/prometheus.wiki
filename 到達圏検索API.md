@@ -1,23 +1,26 @@
 # 概要
 * パス： `POST /area/search`
-* 機能：対象となるスポットのタイプ、コミュニティバスの経路、上限時間を指定して到達圏検索を実行し、到達可能な範囲をGeoJson形式で返却する
+* 機能：対象となるスポット、コミュニティバスの経路、時間上限、徒歩距離上限を指定して到達圏検索を実行し、到達可能な範囲をGeoJson形式で返却する
 
 # 入力
-* `target-spots` : list[str]
-  * 到達圏検索の起点となるスポットのtypeのリスト
-  * キー名称は `target-spot-types` が正しいのでそのうち修正したい
-  * 有効なtype一覧は `/area/spots` で取得できる
+* `target-spot` : str
+  * 到達圏検索の起点となるスポットのキー
+  * 有効なスポットの一覧は `/area/spots` で取得できる
 * `max-minute` : int
-  * 到達圏検索を行う際の上限時間[分]
-  * 0 <= max-minute <= 120 の範囲で指定する。この範囲外の場合はエラー
+  * 到達圏検索を行う際の時間上限[分]
+  * 30, 40, 50, 60, 70, 80, 90 のいずれかで指定する
+* `max-walk-distance` : int
+  * 到達圏検索を行う際の徒歩距離上限[m]
+  * 500, 1000のいずれかで指定する
 * `combus-stops` : list[str]
   * コミュニティバスのバス停列を指定する
 
 # 出力
-* spot typeごとに計算結果がdict型式で出力される
-  * 以下、単一のspot typeの結果のvalueについて仕様を記載する
+* `result` 直下に `area` `combus` の二つのオブジェクトが出力される
+
+### area
 * `spots` : list[Spot]
-  * 対象のspot typeのスポット一覧
+  * 入力の `target-spot` に相当するスポットのオブジェクトのみが入ったリスト
 * `reachable` : dict
   * 直下に、さらに下記のキーが格納される
     * `original` : Polygon
@@ -32,7 +35,6 @@
       * original-score の総人口に対する割合(%)
     * `with-combus-score-rate` : int
       * with-combus-score の総人口に対する割合(%)
-  * Polygonはspot typeごとにマージされて返却される
   * 到達圏検索においては出発時刻は一律の時刻としている
 * `route-pairs`: list[dict]
   * コミュニティバスの利用によって新たに到達可能となったいずれかの地点を目的地としたサンプル経路のリスト
